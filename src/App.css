@@ -1,0 +1,343 @@
+/* Importar fuentes de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Electrolize&family=Fira+Code:wght@400&display=swap');
+
+
+/* Paleta de Colores Cyberpunk */
+:root {
+ --color-neon-cyan: #00FFFF; /* Cian brillante para texto y acentos */
+ --color-electric-purple: #FF00FF; /* Magenta eléctrico para hover y selección */
+ --color-dark-grey: #333; /* Fondo base oscuro */
+ --color-hacker-green: #00FF00; /* Verde hacker para elementos interactivos */
+ --color-digital-blue: #0000FF; /* Azul digital para enlaces */
+ --color-grid-line: #222; /* Líneas de la cuadrícula */
+ --color-terminal-text: #D4D4D4; /* Texto de terminal */
+ --color-warning-orange: #FFA500; /* Naranja para advertencias */
+}
+
+
+/* Reset y Box Sizing */
+*, *::before, *::after {
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
+}
+
+
+/* Fondo con efecto de matriz y texto */
+body {
+ font-family: 'Fira Code', monospace; /* Fuente de estilo consola */
+ background-color: var(--color-dark-grey);
+ color: var(--color-terminal-text);
+ line-height: 1.6;
+ overflow-x: hidden;
+ background-image: radial-gradient(rgba(0, 255, 0, 0.1) 1px, transparent 1px),
+ radial-gradient(rgba(0, 0, 255, 0.05) 1px, transparent 1px);
+ background-size: 20px 20px;
+ animation: matrix-scroll 10s linear infinite;
+}
+
+
+@keyframes matrix-scroll {
+ to {
+ background-position: 0 100%, 0 100%;
+ }
+}
+
+
+body::before {
+ content: attr(data-text);
+ position: fixed;
+ top: 20px;
+ left: 20px;
+ font-size: 0.8rem;
+ color: var(--color-hacker-green);
+ opacity: 0.3;
+ z-index: 1000;
+}
+
+
+/* Contenedor Principal */
+#root {
+ max-width: 1200px;
+ margin: 2rem auto;
+ padding: 2rem;
+ text-align: center;
+}
+
+
+.App {
+ background-color: rgba(0, 0, 0, 0.8);
+ padding: 3rem;
+ border-radius: 10px;
+ box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+ border: 2px solid var(--color-neon-cyan);
+}
+
+
+/* Encabezados */
+h1, h2, h3 {
+ font-family: 'Electrolize', sans-serif;
+ color: var(--color-neon-cyan);
+ text-shadow: 0 0 10px var(--color-neon-cyan);
+ margin-bottom: 1rem;
+}
+
+
+h1 {
+ font-size: 2.5rem;
+}
+
+
+h2 {
+ font-size: 2rem;
+}
+
+
+h3 {
+ font-size: 1.5rem;
+}
+
+
+/* Texto de Párrafo */
+p {
+ color: var(--color-terminal-text);
+}
+
+
+/* Contenedor de Búsqueda */
+.search-container {
+ position: relative;
+ margin-bottom: 2rem;
+}
+
+
+.location-search-input {
+ width: 100%;
+ padding: 1rem;
+ background-color: var(--color-dark-grey);
+ color: var(--color-neon-cyan);
+ border: 1px solid var(--color-hacker-green);
+ border-radius: 5px;
+ font-family: 'Fira Code', monospace;
+ font-size: 1rem;
+ outline: none;
+ box-shadow: 0 0 5px var(--color-hacker-green);
+}
+
+
+.location-search-input:focus {
+ border-color: var(--color-electric-purple);
+ box-shadow: 0 0 10px var(--color-electric-purple);
+}
+
+
+/* Lista de Sugerencias */
+.suggestions-list {
+ position: absolute;
+ top: 100%;
+ left: 0;
+ right: 0;
+ background-color: rgba(0, 0, 0, 0.9);
+ border: 1px solid var(--color-hacker-green);
+ border-top: none;
+ border-radius: 0 0 5px 5px;
+ list-style: none;
+ padding: 0;
+ margin: 0;
+ max-height: 200px;
+ overflow-y: auto;
+ z-index: 10;
+}
+
+
+.suggestions-list li {
+ padding: 0.8rem 1rem;
+ cursor: pointer;
+ color: var(--color-terminal-text);
+ transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+
+.suggestions-list li:hover {
+ background-color: var(--color-electric-purple);
+ color: var(--color-neon-cyan);
+}
+
+
+.no-suggestions-message {
+ padding: 0.8rem 1rem;
+ color: var(--color-warning-orange);
+ text-align: center;
+}
+
+
+/* Mensajes de Error */
+.input-error-message {
+ color: var(--color-warning-orange);
+ font-size: 0.9rem;
+ margin-top: 0.5rem;
+}
+
+
+/* Información de la Locación */
+.location-info {
+ background-color: rgba(0, 0, 0, 0.7);
+ padding: 2rem;
+ border-radius: 8px;
+ box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+ border: 1px dashed var(--color-digital-blue);
+ text-align: left;
+}
+
+
+.location-info h2 {
+ color: var(--color-electric-purple);
+}
+
+
+.location-info p {
+ display: flex;
+ align-items: center;
+ gap: 0.5rem;
+ margin-bottom: 0.7rem;
+}
+
+
+.location-info .property-label-location {
+ font-weight: bold;
+ color: var(--color-hacker-green);
+}
+
+
+.location-info strong {
+ color: var(--color-neon-cyan);
+}
+
+
+/* Estados de Carga y Error */
+.loading-state, .error-state {
+ font-size: 1.2rem;
+ font-weight: bold;
+ padding: 1.5rem;
+ border-radius: 8px;
+ text-align: center;
+ font-family: 'Electrolize', sans-serif;
+}
+
+
+.loading-state {
+ color: var(--color-digital-blue);
+ background-color: rgba(0, 0, 255, 0.1);
+ border: 1px solid var(--color-digital-blue);
+}
+
+
+.error-state {
+ color: var(--color-warning-orange);
+ background-color: rgba(255, 165, 0, 0.1);
+ border: 1px solid var(--color-warning-orange);
+}
+
+
+/* Lista de Residentes */
+.residents-list {
+ margin-top: 3rem;
+ padding-top: 2rem;
+ border-top: 1px solid var(--color-grid-line);
+ text-align: center;
+}
+
+
+.residents-list h3 {
+ color: var(--color-electric-purple);
+ margin-bottom: 1.5rem;
+}
+
+
+.resident-cards-container {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: center;
+ gap: 1.5rem;
+}
+
+
+/* Paginación */
+.pagination-controls {
+ display: flex;
+ justify-content: center;
+ gap: 1rem;
+ margin-top: 2rem;
+ padding: 1rem;
+ background-color: rgba(0, 0, 0, 0.6);
+ border-radius: 5px;
+ border: 1px solid var(--color-hacker-green);
+}
+
+
+.pagination-button, .page-number-button {
+ padding: 0.6rem 1rem;
+ background-color: var(--color-dark-grey);
+ color: var(--color-neon-cyan);
+ border: 1px solid var(--color-neon-cyan);
+ border-radius: 3px;
+ cursor: pointer;
+ font-family: 'Fira Code', monospace;
+ font-size: 0.9rem;
+ transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+
+.pagination-button:hover:not(:disabled), .page-number-button:hover:not(.active) {
+ background-color: var(--color-electric-purple);
+ color: var(--color-dark-grey);
+}
+
+
+.pagination-button:disabled {
+ color: rgba(0, 255, 255, 0.3);
+ border-color: rgba(0, 255, 255, 0.3);
+ cursor: not-allowed;
+}
+
+
+.page-number-button.active {
+ background-color: var(--color-electric-purple);
+ color: var(--color-dark-grey);
+ border-color: var(--color-electric-purple);
+ cursor: default;
+}
+
+
+.page-numbers {
+ display: flex;
+ gap: 0.5rem;
+}
+
+
+/* No Residentes */
+.no-residents-found {
+ color: var(--color-warning-orange);
+ font-style: italic;
+ margin-top: 1rem;
+}
+
+
+/* Media Queries */
+@media (max-width: 768px) {
+ .App {
+ padding: 2rem;
+ }
+ h1 {
+ font-size: 2rem;
+ }
+ h2 {
+ font-size: 1.6rem;
+ }
+ h3 {
+ font-size: 1.2rem;
+ }
+ .resident-cards-container {
+ grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+ }
+}

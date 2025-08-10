@@ -1,0 +1,163 @@
+/* Archivo CSS para tarjetas de residentes - Estilo Holográfico de Datos */
+
+.resident-card {
+  /* Fondo transparente con efecto holográfico */
+  background-color: rgba(0, 255, 255, 0.08); /* Azul cian muy claro y transparente */
+  backdrop-filter: blur(2px); /* Un desenfoque sutil para el efecto de cristal */
+  border-radius: 5px; /* Bordes angulares */
+  border: 1px solid rgba(0, 255, 255, 0.2); /* Borde sutil de neón */
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.1), 0 0 20px rgba(255, 0, 255, 0.05) inset; /* Resplandor interior y exterior */
+  padding: 20px;
+  width: 280px; /* Ancho fijo para una apariencia más uniforme */
+  flex-shrink: 0;
+  text-align: left; /* Alineamos el texto a la izquierda */
+  transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto de 'glitch' sutil en el fondo de la tarjeta */
+.resident-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(45deg, rgba(0, 255, 255, 0.1) 25%, transparent 25%, transparent 50%, rgba(0, 255, 255, 0.1) 50%, rgba(0, 255, 255, 0.1) 75%, transparent 75%, transparent);
+  background-size: 15px 15px;
+  z-index: 0;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.resident-card:hover {
+  transform: scale(1.03); /* Levantar un poco y crecer */
+  border-color: var(--color-neon-pink);
+  box-shadow: 0 0 15px var(--color-neon-pink), 0 0 30px var(--color-neon-blue) inset;
+}
+
+/* Contenedor de la imagen del residente */
+.resident-image-container {
+  width: 100%; /* La imagen ocupa todo el ancho de la tarjeta */
+  height: 150px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  border: 2px solid var(--color-neon-pink); /* Borde de neón */
+}
+
+.resident-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  filter: grayscale(100%) brightness(1.2); /* Efecto de escaneo */
+  opacity: 0.8;
+}
+
+.resident-card:hover .resident-image {
+  transform: scale(1.1);
+  filter: none; /* Color al pasar el mouse */
+  opacity: 1;
+}
+
+/* Indicador de estado como un pequeño display de datos */
+.resident-status-indicator {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 8px;
+  background-color: var(--color-dark-purple);
+  border: 1px solid;
+  border-radius: 3px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--color-text-light);
+  text-transform: uppercase;
+  z-index: 10;
+}
+
+.status-alive {
+  border-color: var(--color-neon-blue);
+  box-shadow: 0 0 5px var(--color-neon-blue);
+}
+
+.status-dead {
+  border-color: var(--color-error-red);
+  box-shadow: 0 0 5px var(--color-error-red);
+}
+
+.status-unknown {
+  border-color: var(--color-cyber-grey);
+  box-shadow: 0 0 5px var(--color-cyber-grey);
+}
+
+.resident-details {
+  width: 100%;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+}
+
+.resident-details h4 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--color-neon-pink);
+  margin: 0 0 15px;
+  font-size: 1.4rem;
+  text-shadow: 0 0 5px var(--color-neon-pink);
+  text-align: center;
+}
+
+.resident-details p {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--color-cyber-grey);
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  padding-left: 15px;
+}
+
+.resident-details p::before {
+  content: "»"; /* Viñeta tipo flecha */
+  position: absolute;
+  left: 0;
+  color: var(--color-neon-blue);
+  font-weight: bold;
+}
+
+.resident-details p strong {
+  color: var(--color-text-light);
+}
+
+.resident-details .property-label {
+  font-weight: bold;
+  color: var(--color-neon-blue);
+  text-shadow: 0 0 3px var(--color-neon-blue);
+}
+
+/* Colores de estado del texto */
+.status-text.status-alive { color: var(--color-neon-blue); }
+.status-text.status-dead { color: var(--color-error-red); }
+.status-text.status-unknown { color: var(--color-cyber-grey); }
+
+/* Estilos de carga y error */
+.resident-card.loading, .resident-card.error, .resident-card.no-data {
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+  color: var(--color-cyber-grey);
+  min-height: 250px;
+  animation: none;
+  background-color: rgba(26, 10, 61, 0.7);
+  border: 1px dashed var(--color-cyber-grey);
+}
+
+.resident-card.error p {
+  color: var(--color-error-red);
+}
